@@ -1,0 +1,96 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: AWS::Serverless-2016-10-31
+Description: MagicLink Lambda Functions for Local Testing
+
+Globals:
+  Function:
+    Timeout: 30
+    Runtime: nodejs22.x
+    Environment:
+      Variables:
+        MAGIC_CODE_TABLE_NAME: MagicCode
+        USER_TABLE_NAME: User
+        JWT_SECRET: test-jwt-secret-for-local-development
+        JWT_EXPIRY: 7d
+        NOREPLY_EMAIL: test@example.com
+        AWS_REGION: us-east-1
+
+Resources:
+  HeartbeatFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: lambda/
+      Handler: dist/src/functions/Heartbeat.handler
+      Events:
+        HeartbeatApi:
+          Type: Api
+          Properties:
+            Path: /heartbeat
+            Method: get
+
+  LoginFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: lambda/
+      Handler: dist/src/functions/Login.handler
+      Events:
+        LoginApi:
+          Type: Api
+          Properties:
+            Path: /login
+            Method: post
+
+  VerifyFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: lambda/
+      Handler: dist/src/functions/Verify.handler
+      Events:
+        VerifyApi:
+          Type: Api
+          Properties:
+            Path: /verify
+            Method: post
+
+  # Local DynamoDB tables for testing
+  MagicCodeTable:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      TableName: MagicCode
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions:
+        - AttributeName: email
+          AttributeType: S
+        - AttributeName: code
+          AttributeType: S
+      KeySchema:
+        - AttributeName: email
+          KeyType: HASH
+        - AttributeName: code
+          KeyType: RANGE
+      TimeToLiveSpecification:
+        AttributeName: validUntil
+        Enabled: true
+
+  UserTable:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      TableName: User
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions:
+        - AttributeName: email
+          AttributeType: S
+        - AttributeName: id
+          AttributeType: S
+      KeySchema:
+        - AttributeName: email
+          KeyType: HASH
+        - AttributeName: id
+          KeyType: RANGE
+
+Outputs:
+  ApiGatewayUrl:
+    Description: "API Gateway endpoint URL"
+    Value: !Sub "https://${ServerlessRestApi}.execute-api.${AWS::Region}.amazonaws.com/Prod/"
+    Export:
+      Name: MagicLinkApiUrl

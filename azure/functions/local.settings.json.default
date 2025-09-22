@@ -1,0 +1,11 @@
+{
+  "IsEncrypted": false,
+  "Values": {
+    "FUNCTIONS_WORKER_RUNTIME": "node",
+    "AzureWebJobsStorage": "",
+    "AZURE_COMMUNICATION_CONNECTION_STRING": "",
+    "JWT_SECRET": "",
+    "JWT_EXPIRY": "7d",
+    "NOREPLY_EMAIL": ""
+  }
+}
