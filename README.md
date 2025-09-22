@@ -11,8 +11,6 @@
 
 A command line utility for creating the cloud infrastructure needed to add "magic link login" auth to your application.
 
-![Terminal Screenshot](./images/terminal-screenshot.png)
-
 ## What it creates
 
 - **AWS**: Lambda functions, API Gateway, DynamoDB tables, SES email service
@@ -32,6 +30,8 @@ docker build --platform linux/amd64 --tag magiclink .
 ```bash
 docker run -p 8080:8080 --mount target=/app -it magiclink
 ```
+
+![Terminal Screenshot](./images/terminal-screenshot.png)
 
 To restart an existing container:
 ```bash
