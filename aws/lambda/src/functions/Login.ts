@@ -12,8 +12,12 @@ export const handler = async (
 
     let email = event.queryStringParameters?.email!!;
     email = email.toLowerCase();
-
-    const code = randomBytes(3).toString('hex').toLowerCase();
+    
+    const code = Array.from({ length: 6 }, () => {
+        const randomByte = randomBytes(1)[0];
+        const randomValue = randomByte % 36;
+        return randomValue.toString(36);
+    }).join('').toLowerCase();
     
     await magicCodeTableStorage.upsertEntity(email, code, { validUntil: fiveMinutesFromNow() });
 

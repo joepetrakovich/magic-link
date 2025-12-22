@@ -7,12 +7,13 @@
     ╚═╝     ╚═╝ ╚═╝  ╚═╝  ╚═════╝  ╚═╝  ╚═════╝ ╚═════╝ ══╝ ╚═╝  ╚═╝ ╚═╝  ╚═╝
 ```
 
-A command line utility for creating the cloud infrastructure needed to add "magic link login" auth to your application.
+A command line utility for creating the cloud infrastructure and endpoints needed to add "magic link login" auth to your application.
 
 ## What it creates
 
 - **AWS**: Lambda functions, API Gateway, DynamoDB tables, SES email service
 - **Azure**: Function App, Storage Account, Communication Services, Application Insights
+- **Test App**: When completed, a test web app will open so you can test the login flow.
 
 ## Getting started
 
